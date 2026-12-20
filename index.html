@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cats to the Moon · EpicGameFactory</title>
+<meta name="description" content="Begleite Momo auf 1.750 Sprüngen durch 14 Welten. Entdecke die Welten von Cats to the Moon und lerne die Katzen kennen.">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header><nav><a class="brand" href="#start"><img alt="" src="icon.png" width="38" height="38">EpicGameFactory</a><a href="#katzen">Die Katzen</a><a href="#hilfe">Support</a></nav></header>
+<main id="start">
+<section class="hero"><div class="wrap lead">
+<div class="copy"><span class="kicker">Demnächst für Android</span><h1>Cats to<br>the <span>Moon</span></h1>
+<p>Ein verschwundenes Glöckchen. Eine offene Dachluke. Wie weit würdest du mit Momo springen?</p>
+<a id="explore" href="#katzen"><svg width="25" height="23" viewBox="0 0 30 26" fill="currentColor" aria-hidden="true"><ellipse cx="4" cy="10" rx="3.3" ry="4.3"/><ellipse cx="11" cy="5" rx="3.4" ry="4.5"/><ellipse cx="19" cy="5" rx="3.4" ry="4.5"/><ellipse cx="26" cy="10" rx="3.3" ry="4.3"/><path d="M5 21Q5 16 11 12Q15 9 19 12Q26 17 25 21Q24 26 18 24Q15 23 12 24Q6 26 5 21Z"/></svg>Katzen kennenlernen</a></div>
+<div class="sky"><div class="orbit"></div><div class="moon"></div><img class="momo" alt="Momo, eine orange getigerte Katze, vor dem Vollmond" src="momo.png"></div>
+</div><svg class="wave" viewBox="0 0 1440 115" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff3e1" d="M0 97Q87 13 201 78Q306 57 411 100Q524 62 641 92Q730 22 839 80Q1000 60 1116 78Q1285 -25 1440 64V115H0Z"/></svg></section>
+<section class="wrap trail"><div><span class="kicker">Die Reise</span><h2>Vom Dach bis ins All</h2></div>
+<p>Tippe zum Springen und lenke mit dem Finger. In 14 Welten führen dich 1.750 Sprünge bis zum Mond, durch ein schwarzes Loch und sogar zurück in die Zeit der Dinosaurier.</p>
+<div class="worlds"><figure><img src="kammer.webp" alt="Das kleine Dachzimmer mit Mondlampe"><figcaption>Zu Hause</figcaption></figure><figure><img src="mond.webp" alt="Blick vom Mond auf die Erde"><figcaption>Mond</figcaption></figure><figure><img src="kyoto.png" alt="Laternen und Kirschblüten in Kyoto"><figcaption>Kyoto</figcaption></figure><figure><img src="urzeit.png" alt="Ein Dinosaurier vor einem Vulkan"><figcaption>Urzeit</figcaption></figure></div></section>
+<section id="katzen"><div class="wrap album"><div class="portrait"><img id="friend" src="lotussee.png" alt="Lotusfee"></div><div><span class="kicker">Auf der Spielwiese</span><h2 id="name">Lotusfee</h2><p id="bio" aria-live="polite"></p>
+<div id="picks" aria-label="Katze auswählen"></div></div></div></section>
+<section class="wrap help" id="hilfe"><div><h2>Hilfe zum Spiel</h2><p>Beschreibe kurz, was passiert ist, und nenne dein Gerät und die Spielversion. Bitte sende keine Passwörter oder Bestätigungscodes.</p></div><a href="mailto:luisrosenberger07@gmail.com">luisrosenberger07@gmail.com</a></section>
+</main>
+<footer><div class="wrap"><b>EpicGameFactory</b><a href="https://www.youtube.com/@EpicGameFactory">YouTube</a><a href="datenschutz.html">Datenschutz &amp; Kontakt</a></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const friends=[
+['lotussee','Lotusfee','Auf der Spielwiese trägt sie eine Blüte hinter dem Ohr. Streich ihr übers Fell und hör genau hin, wenn sie schnurrt.'],
+['volta','Volta','Du erkennst sie am goldenen Blitz. Fang mit ihr das Wollknäuel und sammle Herzen, bis aus dem kleinen Wirbelwind eine große Katze wird.'],
+['notte','Notte','Eine Mondsichel auf der Stirn und immer Hunger nach dem Klettern. Sammle unterwegs Futter für Notte.'],
+['pippa','Pippa','Ihre Lockenohren wippen beim Spielen. Gib deinem Kätzchen einen eigenen Namen und stell ihm ein Outfit zusammen.'],
+['magma','Magma','Ein bisschen Drache, ganz viel Katze. Mit erspielten Tickets kannst du Magma im Katzenautomaten entdecken.']
+];
+for(const [file,name,bio] of friends){
+ const b=document.createElement('button');b.innerHTML='<img src="'+file+'.png" alt="'+name+'">';$('picks').append(b);
+ b.onclick=()=>{for(const t of $('picks').children)t.setAttribute('aria-pressed',String(t===b));
+ $('name').textContent=name;$('bio').textContent=bio;$('friend').alt=name;$('friend').src=file+'.png';
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('friend').animate([{transform:'translateY(12px) scale(.92)'},{transform:'translateY(-8px)'},{transform:'none'}],{duration:280})}
+}
+$('picks').firstChild.click();
+</script></body></html>
